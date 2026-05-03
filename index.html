@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detetive Game</title>
+<style>
+  body{font-family:Arial;background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+  .card{background:#111827;padding:25px;border-radius:20px;max-width:700px;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center}
+  button{margin:8px;padding:12px 18px;border:none;border-radius:12px;font-size:16px;cursor:pointer}
+  ul{text-align:left}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">🕵️ DETETIVE GAME</h1>
+    <div id="game"></div>
+    <h2 id="score"></h2>
+  </div>
+
+<audio id="win" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+<audio id="lose" src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
+
+<script>
+let fase=0; let pontos=0;
+
+const fases=[
+{titulo:'Fase 1 - Troféu',texto:`<ul><li>Sala trancada</li><li>Bola de futebol</li><li>Pegadas de chuteira</li></ul>`,resposta:'Martin',opcoes:['João','Martin','Alston']},
+{titulo:'Fase 2 - Cantina',texto:`<ul><li>Doces roubados</li><li>Controle videogame</li></ul>`,resposta:'João',opcoes:['João','Martin','Alston']},
+{titulo:'Fase 3 - Estúdio',texto:`<ul><li>Tripé</li><li>Microfone</li></ul>`,resposta:'Alston',opcoes:['João','Martin','Alston']}
+];
+
+function menu(){
+ document.getElementById('title').innerText='🕵️ DETETIVE GAME';
+ document.getElementById('game').innerHTML=`
+ <h2>Bem‑vindo!</h2>
+ <p>Descubra o culpado em cada fase.</p>
+ <button onclick='iniciar()'>▶️ Jogar</button>
+ <button onclick='instrucoes()'>📖 Instruções</button>`;
+ document.getElementById('score').innerText='';
+}
+
+function instrucoes(){
+ document.getElementById('title').innerText='📖 Instruções';
+ document.getElementById('game').innerHTML=`
+ <p>Leia as pistas e escolha o culpado correto.</p>
+ <p>Cada acerto vale 10 pontos.</p>
+ <button onclick='menu()'>⬅️ Voltar</button>`;
+}
+
+function iniciar(){fase=0;pontos=0;carregarFase();}
+
+function carregarFase(){
+ document.getElementById('title').innerText=fases[fase].titulo;
+ let html=fases[fase].texto+"<h3>Quem é o culpado?</h3>";
+ fases[fase].opcoes.forEach(n=>html+=`<button onclick=\"responder('${n}')\">${n}</button>`);
+ document.getElementById('game').innerHTML=html;
+ document.getElementById('score').innerText='Pontuação: '+pontos;
+}
+
+function responder(nome){
+ if(nome===fases[fase].resposta){
+   pontos+=10; document.getElementById('win').play(); fase++;
+   if(fase>=fases.length){
+     document.getElementById('title').innerText='🏆 Vitória!';
+     document.getElementById('game').innerHTML=`<h2>Você zerou o jogo!</h2><button onclick='menu()'>Menu</button>`;
+   }else carregarFase();
+ }else{document.getElementById('lose').play();alert('Errado!');}
+ document.getElementById('score').innerText='Pontuação: '+pontos;
+}
+
+menu();
+</script>
+</body>
+</html>
